@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<title>Titu-Ride | Titumir College Bus Service</title>
+<title>Titu-Ride | Titumir College Bus Service & Route Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
 :root{--navy:#102b46;--blue:#1769aa;--pale:#eaf4fc;--ink:#172536;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--green:#15803d;--green-bg:#dcfce7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:var(--navy);color:#fff;padding:15px 5%;position:sticky;top:0;z-index:4;box-shadow:0 2px 10px #06172726}
+header{background:var(--navy);color:#fff;padding:15px 5%;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px #06172726}
 .nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}.brand span{color:#55c2ff}
 .tagline{font-size:12px;color:#d6e7f6}
@@ -16,15 +17,29 @@ header{background:var(--navy);color:#fff;padding:15px 5%;position:sticky;top:0;z
 nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:14px;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
 .lang-btn{background:#ffffff1f;color:#fff;border:1px solid #ffffff4d;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
 .lang-btn:hover{background:#fff;color:var(--navy)}
-.hero{background:linear-gradient(125deg,#102b46,#1769aa);color:#fff;padding:52px 18px;text-align:center}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px}
-.hero p{color:#e1efff;max-width:680px;margin:0 auto 24px;font-size:15px}
+.hero{background:linear-gradient(125deg,#102b46,#1769aa);color:#fff;padding:46px 18px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
+.hero p{color:#e1efff;max-width:680px;margin:0 auto 22px;font-size:15px}
 .search{display:flex;max-width:600px;margin:auto;background:#fff;border-radius:12px;padding:6px;box-shadow:0 10px 25px #06172733}
 .search input{flex:1;min-width:0;border:0;outline:0;padding:12px;font-size:15px;color:var(--ink)}
 .search button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:0 20px;font-weight:700;cursor:pointer}
-.container{max-width:1120px;margin:auto;padding:34px 18px 48px}
+.container{max-width:1120px;margin:auto;padding:30px 18px 48px}
+
+/* Live Route Map Section */
+.map-section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:32px;box-shadow:0 6px 20px #102b460c}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.map-top h2{margin:0;font-size:22px;color:var(--navy)}
+.map-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bus-select{padding:9px 14px;border-radius:9px;border:1px solid #cbd5e1;font-size:14px;font-weight:600;color:var(--ink);background:#f8fafc;cursor:pointer}
+.loc-btn{border:0;background:var(--green-bg);color:var(--green);padding:9px 14px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer}
+.loc-btn:hover{background:#bbf7d0}
+#routeMap{height:380px;width:100%;border-radius:13px;border:1px solid var(--line);z-index:1}
+.route-strip{margin-top:14px;padding:12px 15px;background:var(--pale);border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.route-strip b{color:var(--navy)}
+.gmap-ext{background:var(--blue);color:#fff;padding:7px 13px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:700;white-space:nowrap}
+
 .heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
-.heading h2{margin:0;font-size:26px}.muted{color:var(--muted);margin:4px 0 0;font-size:14px}
+.heading h2{margin:0;font-size:25px}.muted{color:var(--muted);margin:4px 0 0;font-size:14px}
 .count{background:var(--pale);color:var(--blue);padding:7px 14px;border-radius:30px;font-weight:700;font-size:13px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 4px 15px #102b4608;display:flex;flex-direction:column;transition:.2s}
@@ -38,10 +53,10 @@ nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:14px;opacity:.
 .meta{font-size:13px;color:var(--muted);margin:4px 0;display:flex;justify-content:space-between;gap:8px}
 .meta b{color:#1e293b;text-align:right}
 .time-badge{background:var(--green-bg);color:var(--green);padding:2px 8px;border-radius:6px;font-weight:700;font-size:12px}
-.card-actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:8px}
-.btn{border:0;background:var(--pale);color:var(--blue);padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px}
+.card-actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;background:var(--pale);color:var(--blue);padding:10px 10px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12.5px}
 .btn:hover{background:#d7ebfa}
-.btn-map{border:1px solid var(--line);background:#fff;color:#334155;padding:10px 12px;border-radius:8px;font-weight:700;text-decoration:none;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.btn-map{border:1px solid #cbd5e1;background:#fff;color:var(--navy);padding:10px 10px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12.5px}
 .btn-map:hover{background:#f1f5f9}
 .empty{display:none;text-align:center;padding:32px;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
 .rules-box{margin-top:26px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
@@ -50,7 +65,7 @@ nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:14px;opacity:.
 .rules-box li{margin-bottom:5px}
 .notice{margin-top:16px;padding:15px 17px;background:#fff8e8;border:1px solid #f2dfb6;color:#73531a;border-radius:12px;font-size:13px}
 footer{background:#0b2035;color:#d6e3ef;text-align:center;padding:28px 15px;font-size:13px;line-height:1.7}
-.modal{display:none;position:fixed;inset:0;background:#06172799;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal{display:none;position:fixed;inset:0;background:#06172799;z-index:2000;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
 .dialog{background:#fff;border-radius:18px;max-width:500px;width:100%;padding:24px;position:relative;max-height:88vh;overflow:auto;box-shadow:0 20px 50px #00000040}
 .dialog h2{margin:0 35px 4px 0;font-size:21px}
@@ -61,7 +76,7 @@ footer{background:#0b2035;color:#d6e3ef;text-align:center;padding:28px 15px;font
 .detail b{font-size:14px;color:var(--ink)}
 .call-link{display:inline-block;margin-top:4px;background:var(--green-bg);color:var(--green);padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}nav{display:none}.hero{padding:40px 15px}.search button{padding:0 14px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}nav{display:none}.hero{padding:36px 15px}#routeMap{height:300px}}
 </style>
 </head>
 <body>
@@ -74,7 +89,7 @@ footer{background:#0b2035;color:#d6e3ef;text-align:center;padding:28px 15px;font
     </div>
     <div class="nav-right">
       <nav>
-        <a href="#home" id="navHome">Home</a>
+        <a href="#mapSection" id="navMap">Live Route Map</a>
         <a href="#buses" id="navBuses">Bus Routes</a>
         <a href="#rules" id="navRules">Guidelines</a>
         <a href="#contact" id="navContact">Contact</a>
@@ -86,38 +101,53 @@ footer{background:#0b2035;color:#d6e3ef;text-align:center;padding:28px 15px;font
 
 <section class="hero" id="home">
   <h1 id="heroTitle">Your Campus. Your Route. Your Ride.</h1>
-  <p id="heroSub">Find your college bus, check morning pickup & afternoon departure schedules, and view full route stops.</p>
+  <p id="heroSub">Track where each college bus starts, follow every stoppage on the interactive map, and check departure times.</p>
   <div class="search">
     <input id="searchInput" type="search" placeholder="Search bus name, stop (e.g. Mirpur, Uttara), or number..." aria-label="Search buses">
     <button onclick="searchBuses()" id="searchBtn">Search</button>
   </div>
 </section>
 
-<main class="container" id="buses">
-  <div class="heading">
-    <div>
-      <h2 id="secTitle">College Bus Services</h2>
-      <p class="muted" id="secSub">Official 9 bus routes based on college transport notice (06/04/2025).</p>
+<main class="container">
+  <!-- Interactive Route Map -->
+  <section class="map-section" id="mapSection">
+    <div class="map-top">
+      <div>
+        <h2 id="mapTitle">🗺️ Interactive Bus Route Map</h2>
+        <p class="muted" id="mapSub">Select a bus to see its starting point, stoppages, and path to Government Titumir College.</p>
+      </div>
+      <div class="map-controls">
+        <select id="busSelect" class="bus-select" onchange="selectBusOnMap(Number(this.value))"></select>
+        <button class="loc-btn" id="myLocBtn" onclick="locateUser()">📍 My Location</button>
+      </div>
     </div>
-    <div class="count" id="count">9 buses</div>
-  </div>
+    <div id="routeMap"></div>
+    <div class="route-strip">
+      <div id="mapRouteSummary"></div>
+      <a id="gmapExternal" class="gmap-ext" href="#" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+    </div>
+  </section>
 
-  <div class="grid" id="busGrid"></div>
-  <div class="empty" id="empty">No buses found matching your search. Try another stop or bus name.</div>
+  <!-- Bus Cards -->
+  <div id="buses">
+    <div class="heading">
+      <div>
+        <h2 id="secTitle">College Bus Services</h2>
+        <p class="muted" id="secSub">Official 9 bus routes based on college transport notice (06/04/2025).</p>
+      </div>
+      <div class="count" id="count">9 buses</div>
+    </div>
+
+    <div class="grid" id="busGrid"></div>
+    <div class="empty" id="empty">No buses found matching your search. Try another stop or bus name.</div>
+  </div>
 
   <div class="rules-box" id="rules">
     <h3 id="rulesTitle">Important Transport Guidelines (College Notice)</h3>
-    <ul id="rulesList">
-      <li>The first 10 seats on both sides of every bus are reserved exclusively for teachers.</li>
-      <li>Students must carry their College ID Card or Admission Receipt while traveling on college buses.</li>
-      <li>All buses depart from the college campus at <strong>3:10 PM</strong>.</li>
-      <li>Passengers are advised to confirm exact stop-wise arrival times with the respective bus driver/helper.</li>
-    </ul>
+    <ul id="rulesList"></ul>
   </div>
 
-  <div class="notice" id="noticeBox">
-    <b>Note:</b> Schedule and contact details are compiled from the official Government Titumir College transport notice (Memo: সতিক/২৫, Date: 06/04/2025). Always verify any sudden schedule updates with the college transport office.
-  </div>
+  <div class="notice" id="noticeBox"></div>
 </main>
 
 <footer id="contact">
@@ -136,12 +166,17 @@ footer{background:#0b2035;color:#d6e3ef;text-align:center;padding:28px 15px;font
   </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let currentLang = "en";
+let selectedBusNo = 1;
+
+const COLLEGE_COORDS = [23.7796, 90.4054]; // Govt. Titumir College, Mohakhali
 
 const buses = [
   {
     no: 1,
+    color: "#1769aa",
     name_en: "College Bus",
     name_bn: "কলেজ বাস",
     metro_en: "Dhaka Metro-Sa-11-0297",
@@ -157,10 +192,18 @@ const buses = [
     helper_en: "Sohag",
     helper_bn: "সোহাগ",
     phone: "01923248276",
-    mapQuery: "Gazipura+Tongi+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Gazipura / Tongi College Gate", coords: [23.9145, 90.3985] },
+      { name: "Station Road", coords: [23.8902, 90.4018] },
+      { name: "Abdullahpur", coords: [23.8785, 90.4008] },
+      { name: "Airport", coords: [23.8513, 90.4087] },
+      { name: "Khilkhet", coords: [23.8295, 90.4196] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 2,
+    color: "#0f766e",
     name_en: "Samparka",
     name_bn: "সম্পর্ক",
     metro_en: "Dhaka Metro-Sa-11-0237",
@@ -176,10 +219,21 @@ const buses = [
     helper_en: "Abdullah",
     helper_bn: "আবদুল্লাহ",
     phone: "01618879897",
-    mapQuery: "Signboard+Dhaka+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Signboard", coords: [23.6946, 90.4832] },
+      { name: "Shonir Akhra", coords: [23.7024, 90.4536] },
+      { name: "Jatrabari", coords: [23.7104, 90.4349] },
+      { name: "Sayedabad", coords: [23.7186, 90.4258] },
+      { name: "Basabo", coords: [23.7422, 90.4284] },
+      { name: "Khilgaon", coords: [23.7511, 90.4253] },
+      { name: "Rampura", coords: [23.7618, 90.4211] },
+      { name: "Link Road (Gulshan-1)", coords: [23.7785, 90.4167] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 3,
+    color: "#7c3aed",
     name_en: "Sonar Tori",
     name_bn: "সোনার তরী",
     metro_en: "Dhaka Metro-Sa-14-0111",
@@ -195,10 +249,20 @@ const buses = [
     helper_en: "Nahid",
     helper_bn: "নাহিদ",
     phone: "01894660863",
-    mapQuery: "Govt+Bangla+College+Mirpur+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Govt. Bangla College", coords: [23.7845, 90.3519] },
+      { name: "Mirpur-1", coords: [23.7956, 90.3537] },
+      { name: "Mirpur-2", coords: [23.8051, 90.3614] },
+      { name: "Mirpur-10", coords: [23.8069, 90.3687] },
+      { name: "Kazipara", coords: [23.7975, 90.3725] },
+      { name: "Shewrapara", coords: [23.7885, 90.3752] },
+      { name: "Agargaon", coords: [23.7776, 90.3792] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 4,
+    color: "#be123c",
     name_en: "Agnibina",
     name_bn: "অগ্নিবীণা",
     metro_en: "Dhaka Metro-Ba-11-4144",
@@ -214,10 +278,18 @@ const buses = [
     helper_en: "Rasel",
     helper_bn: "রাসেল",
     phone: "01733737556",
-    mapQuery: "Azimpur+Dhaka+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Azimpur", coords: [23.7275, 90.3854] },
+      { name: "New Market", coords: [23.7332, 90.3842] },
+      { name: "Kalabagan", coords: [23.7484, 90.3812] },
+      { name: "Panthapath", coords: [23.7525, 90.3858] },
+      { name: "Farmgate", coords: [23.7561, 90.3872] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 5,
+    color: "#b45309",
     name_en: "BRTC",
     name_bn: "বিআরটিসি",
     metro_en: "Dhaka Metro-Ba-15-5468",
@@ -233,10 +305,20 @@ const buses = [
     helper_en: "Masud Mia",
     helper_bn: "মাসুদ মিয়া",
     phone: "01724265831",
-    mapQuery: "Nabinagar+Savar+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Nabinagar, Savar", coords: [23.9136, 90.2673] },
+      { name: "Hemayetpur", coords: [23.7962, 90.2738] },
+      { name: "Gabtoli", coords: [23.7837, 90.3442] },
+      { name: "Technical", coords: [23.7812, 90.3522] },
+      { name: "Kallyanpur", coords: [23.7798, 90.3612] },
+      { name: "Shyamoli", coords: [23.7748, 90.3654] },
+      { name: "60 Feet Road", coords: [23.7865, 90.3715] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 6,
+    color: "#0369a1",
     name_en: "Cholontika",
     name_bn: "চলন্তিকা",
     metro_en: "Dhaka Metro-Sa-11-0638",
@@ -252,10 +334,19 @@ const buses = [
     helper_en: "Abdur Rahman",
     helper_bn: "আব্দুর রহমান",
     phone: "01311262057",
-    mapQuery: "Gulistan+Dhaka+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Gulistan", coords: [23.7248, 90.4119] },
+      { name: "Paltan", coords: [23.7322, 90.4118] },
+      { name: "Shahjahanpur", coords: [23.7435, 90.4192] },
+      { name: "Khilgaon", coords: [23.7511, 90.4253] },
+      { name: "Abul Hotel (Malibagh)", coords: [23.7568, 90.4158] },
+      { name: "Rampura", coords: [23.7618, 90.4211] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 7,
+    color: "#15803d",
     name_en: "Birshreshtha Matiur Rahman",
     name_bn: "বীরশ্রেষ্ঠ মতিউর রহমান",
     metro_en: "Dhaka Metro-Sa-11-0641",
@@ -271,10 +362,18 @@ const buses = [
     helper_en: "Nizam",
     helper_bn: "নিজাম",
     phone: "01876064204",
-    mapQuery: "Panchdona+Narsingdi+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Saheb Pratap / Panchdona", coords: [23.8965, 90.6845] },
+      { name: "Madhabdi", coords: [23.8482, 90.6742] },
+      { name: "Gausia", coords: [23.7924, 90.5698] },
+      { name: "Kanchan Bridge", coords: [23.8355, 90.5432] },
+      { name: "Jamuna Future Park", coords: [23.8135, 90.4242] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 8,
+    color: "#6d28d9",
     name_en: "Anindya",
     name_bn: "অনিন্দ্য",
     metro_en: "Dhaka Metro-Sa-11-0639",
@@ -290,10 +389,18 @@ const buses = [
     helper_en: "Ikramul Haque",
     helper_bn: "ইকরামুল হক",
     phone: "01848482593",
-    mapQuery: "Mirpur+12+Dhaka+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Mirpur-11.5 / Mirpur-12", coords: [23.8282, 90.3642] },
+      { name: "Sangbadik Road", coords: [23.8185, 90.3735] },
+      { name: "ECB Chattar", coords: [23.8224, 90.3915] },
+      { name: "Banani", coords: [23.7937, 90.4066] },
+      { name: "Chatrinibas", coords: [23.7842, 90.4061] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   },
   {
     no: 9,
+    color: "#c2410c",
     name_en: "Souhardya",
     name_bn: "সৌহার্দ্য",
     metro_en: "Dhaka Metro-Sa-11-0640",
@@ -309,7 +416,15 @@ const buses = [
     helper_en: "Rajib Chandra",
     helper_bn: "রাজিব চন্দ্র",
     phone: "01684570118",
-    mapQuery: "Abdullahpur+Uttara+to+Government+Titumir+College+Dhaka"
+    stops: [
+      { name: "Abdullahpur", coords: [23.8785, 90.4008] },
+      { name: "Azampur", coords: [23.8682, 90.4002] },
+      { name: "Airport", coords: [23.8513, 90.4087] },
+      { name: "Bishwa Road (Kuril)", coords: [23.8214, 90.4212] },
+      { name: "Natun Bazar", coords: [23.7978, 90.4235] },
+      { name: "Badda", coords: [23.7805, 90.4262] },
+      { name: "Govt. Titumir College", coords: COLLEGE_COORDS }
+    ]
   }
 ];
 
@@ -317,21 +432,25 @@ const uiText = {
   en: {
     langBtn: "বাংলা",
     tagline: "Government Titumir College · Campus Bus Service",
-    navHome: "Home",
+    navMap: "Live Route Map",
     navBuses: "Bus Routes",
     navRules: "Guidelines",
     navContact: "Contact",
     heroTitle: "Your Campus. Your Route. Your Ride.",
-    heroSub: "Find your college bus, check morning pickup & afternoon departure schedules, and view full route stops.",
+    heroSub: "Track where each college bus starts, follow every stoppage on the interactive map, and check departure times.",
     searchPlaceholder: "Search bus name, stop (e.g. Mirpur, Uttara), or number...",
     searchBtn: "Search",
+    mapTitle: "🗺️ Interactive Bus Route Map",
+    mapSub: "Select a bus to see its starting point, stoppages, and path to Government Titumir College.",
+    myLocBtn: "📍 My Location",
+    gmapExt: "Open in Google Maps ↗",
     secTitle: "College Bus Services",
     secSub: "Official 9 bus routes based on college transport notice (06/04/2025).",
     busLabel: "BUS",
     startLabel: "Morning Start:",
     departLabel: "College Departure:",
     detailsBtn: "Details & Contact",
-    mapBtn: "Map ↗",
+    viewMapBtn: "Show on Map",
     empty: "No buses found matching your search. Try another stop or bus name.",
     rulesTitle: "Important Transport Guidelines (College Notice)",
     rulesHtml: `
@@ -340,7 +459,7 @@ const uiText = {
       <li>All buses depart from the college campus at <strong>3:10 PM</strong>.</li>
       <li>Passengers are advised to confirm exact stop-wise arrival times with the respective bus driver/helper.</li>
     `,
-    noticeHtml: `<b>Note:</b> Schedule and contact details are compiled from the official Government Titumir College transport notice (Memo: সতিক/২৫, Date: 06/04/2025). Always verify any sudden schedule updates with the college transport office.`,
+    noticeHtml: `<b>Note:</b> Route lines on the map connect the official stoppages listed in the Government Titumir College transport notice (Date: 06/04/2025). Always verify exact stoppage points and schedule changes with the driver/helper.`,
     footerTag: "Your Campus. Your Route. Your Ride.",
     footerCollege: "Government Titumir College, Dhaka",
     footerNote: "Independent student information project · Not an official college website.",
@@ -355,21 +474,25 @@ const uiText = {
   bn: {
     langBtn: "English",
     tagline: "সরকারি তিতুমীর কলেজ · ক্যাম্পাস বাস সার্ভিস",
-    navHome: "হোম",
+    navMap: "লাইভ রুট ম্যাপ",
     navBuses: "বাস রুট",
     navRules: "নির্দেশনা",
     navContact: "যোগাযোগ",
     heroTitle: "আপনার ক্যাম্পাস। আপনার রুট। আপনার যাত্রা।",
-    heroSub: "আপনার কলেজের বাস খুঁজুন, সকাল ও বিকালের সময়সূচি জানুন এবং সম্পূর্ণ রুট দেখুন।",
+    heroSub: "বাস কোথা থেকে কোথায় যায় তা সরাসরি ম্যাপে দেখুন, স্টপেজ ও সময়সূচি জানুন।",
     searchPlaceholder: "বাসের নাম, স্টপেজ (যেমন: মিরপুর, উত্তরা) বা নম্বর লিখুন...",
     searchBtn: "খুঁজুন",
+    mapTitle: "🗺️ ইন্টারঅ্যাক্টিভ বাস রুট ম্যাপ",
+    mapSub: "বাস নির্বাচন করে শুরুর স্থান, সব স্টপেজ এবং কলেজ পর্যন্ত রুট ম্যাপে দেখুন।",
+    myLocBtn: "📍 আমার অবস্থান",
+    gmapExt: "Google Maps-এ দেখুন ↗",
     secTitle: "কলেজ বাস সার্ভিসসমূহ",
     secSub: "কলেজ পরিবহন বিজ্ঞপ্তি (০৬/০৪/২০২৫) অনুযায়ী ৯টি বাসের রুট।",
     busLabel: "বাস",
     startLabel: "ক্যাম্পাসের উদ্দেশ্যে ছাড়ে:",
     departLabel: "ক্যাম্পাস হতে ছাড়ে:",
     detailsBtn: "বিস্তারিত ও যোগাযোগ",
-    mapBtn: "ম্যাপ ↗",
+    viewMapBtn: "ম্যাপে দেখুন",
     empty: "আপনার অনুসন্ধানের সাথে কোনো বাস পাওয়া যায়নি। অন্য স্টপেজ বা নাম দিয়ে চেষ্টা করুন।",
     rulesTitle: "গুরুত্বপূর্ণ পরিবহন নির্দেশনা (কলেজ বিজ্ঞপ্তি)",
     rulesHtml: `
@@ -378,7 +501,7 @@ const uiText = {
       <li>প্রতিদিন দুপুর <strong>৩:১০ মিনিটে</strong> সকল বাস ক্যাম্পাস হতে ছেড়ে যাবে।</li>
       <li>যাতায়াতকারী সকলকে স্ব-স্ব স্টপেজের সময়সূচি সংশ্লিষ্ট গাড়ির ড্রাইভার/হেল্পারের নিকট হতে জেনে নেওয়ার জন্য বলা হলো।</li>
     `,
-    noticeHtml: `<b>বিশেষ দ্রষ্টব্য:</b> এই তথ্যগুলো সরকারি তিতুমীর কলেজের পরিবহন বিজ্ঞপ্তি (স্মারক: সতিক/২৫, তারিখ: ০৬/০৪/২০২৫) থেকে সংকলিত। যেকোনো পরিবর্তনের জন্য কলেজ পরিবহন দপ্তরের সাথে যোগাযোগ করুন।`,
+    noticeHtml: `<b>বিশেষ দ্রষ্টব্য:</b> ম্যাপে দেখানো রুট লাইনগুলো সরকারি তিতুমীর কলেজের পরিবহন বিজ্ঞপ্তি (তারিখ: ০৬/০৪/২০২৫)-এর স্টপেজ অনুযায়ী তৈরি। যেকোনো পরিবর্তনের জন্য ড্রাইভার/হেল্পার বা পরিবহন দপ্তরের সাথে যোগাযোগ করুন।`,
     footerTag: "আপনার ক্যাম্পাস। আপনার রুট। আপনার যাত্রা।",
     footerCollege: "সরকারি তিতুমীর কলেজ, ঢাকা",
     footerNote: "শিক্ষার্থীদের সহায়তায় নির্মিত একটি স্বতন্ত্র তথ্য ওয়েবসাইট।",
@@ -391,6 +514,92 @@ const uiText = {
     mHelper: "হেল্পারের নাম ও মোবাইল নম্বর"
   }
 };
+
+// Initialize Leaflet Map
+const map = L.map("routeMap").setView(COLLEGE_COORDS, 12);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
+
+let routeLayer = L.layerGroup().addTo(map);
+let userMarker = null;
+
+function populateSelect() {
+  const select = document.getElementById("busSelect");
+  select.innerHTML = buses.map(b => {
+    const label = currentLang === "en"
+      ? `Bus ${String(b.no).padStart(2, "0")} - ${b.name_en}`
+      : `বাস ০${b.no} - ${b.name_bn}`;
+    return `<option value="${b.no}" ${b.no === selectedBusNo ? "selected" : ""}>${label}</option>`;
+  }).join("");
+}
+
+function selectBusOnMap(busNo, shouldScroll = false) {
+  selectedBusNo = busNo;
+  document.getElementById("busSelect").value = busNo;
+  const bus = buses.find(b => b.no === busNo);
+  if (!bus) return;
+
+  routeLayer.clearLayers();
+
+  const latlngs = bus.stops.map(s => s.coords);
+  const polyline = L.polyline(latlngs, {
+    color: bus.color,
+    weight: 5,
+    opacity: 0.85
+  }).addTo(routeLayer);
+
+  bus.stops.forEach((stop, index) => {
+    const isStart = index === 0;
+    const isEnd = index === bus.stops.length - 1;
+    const markerColor = isStart ? "#15803d" : (isEnd ? "#dc2626" : bus.color);
+
+    const marker = L.circleMarker(stop.coords, {
+      radius: isStart || isEnd ? 9 : 6,
+      fillColor: markerColor,
+      color: "#fff",
+      weight: 2,
+      opacity: 1,
+      fillOpacity: 1
+    }).addTo(routeLayer);
+
+    const badge = isStart ? "🟢 Start: " : (isEnd ? "🏫 Destination: " : `Stop ${index}: `);
+    marker.bindPopup(`<b>${badge}${stop.name}</b><br>${currentLang === "en" ? bus.name_en : bus.name_bn}`);
+    if (isStart || isEnd) marker.openPopup();
+  });
+
+  map.fitBounds(polyline.getBounds(), { padding: [35, 35] });
+
+  const startStop = bus.stops[0].name;
+  const busName = currentLang === "en" ? bus.name_en : bus.name_bn;
+  document.getElementById("mapRouteSummary").innerHTML = currentLang === "en"
+    ? `<b>${busName}:</b> ${startStop} ➔ Govt. Titumir College (${bus.stops.length} stops)`
+    : `<b>${busName}:</b> ${startStop} ➔ সরকারি তিতুমীর কলেজ (${bus.stops.length}টি স্টপেজ)`;
+
+  const originQuery = encodeURIComponent(startStop + ", Dhaka");
+  document.getElementById("gmapExternal").href = `https://www.google.com/maps/dir/?api=1&origin=${originQuery}&destination=Government+Titumir+College+Dhaka`;
+
+  if (shouldScroll) {
+    document.getElementById("mapSection").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function locateUser() {
+  if (!navigator.geolocation) {
+    alert(currentLang === "en" ? "Geolocation is not supported by your browser." : "আপনার ব্রাউজারে লোকেশন সুবিধা নেই।");
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const coords = [pos.coords.latitude, pos.coords.longitude];
+    if (userMarker) map.removeLayer(userMarker);
+    userMarker = L.marker(coords).addTo(map)
+      .bindPopup(currentLang === "en" ? "📍 You are here" : "📍 আপনি এখন এখানে আছেন")
+      .openPopup();
+    map.setView(coords, 14);
+  }, () => {
+    alert(currentLang === "en" ? "Unable to access your location. Please allow location permission." : "লোকেশন পাওয়া যায়নি। ব্রাউজারে লোকেশন পারমিশন চালু করুন।");
+  });
+}
 
 function render(list) {
   const t = uiText[currentLang];
@@ -418,7 +627,7 @@ function render(list) {
       <div class="meta"><span>${t.departLabel}</span><span class="time-badge">${depart}</span></div>
       <div class="card-actions">
         <button class="btn" onclick="showDetails(${bus.no})">${t.detailsBtn}</button>
-        <a class="btn-map" href="https://www.google.com/maps/dir/?api=1&origin=${bus.mapQuery.split('+to+')[0]}&destination=Government+Titumir+College+Dhaka" target="_blank" rel="noopener">${t.mapBtn}</a>
+        <button class="btn-map" onclick="selectBusOnMap(${bus.no}, true)">🗺️ ${t.viewMapBtn}</button>
       </div>
     `;
     grid.appendChild(card);
@@ -442,6 +651,9 @@ function searchBuses() {
     return searchable.includes(q);
   });
   render(filtered);
+  if (filtered.length === 1) {
+    selectBusOnMap(filtered[0].no, false);
+  }
 }
 
 function showDetails(busNo) {
@@ -484,7 +696,7 @@ function toggleLanguage() {
 
   document.getElementById("langToggle").textContent = t.langBtn;
   document.getElementById("tagline").textContent = t.tagline;
-  document.getElementById("navHome").textContent = t.navHome;
+  document.getElementById("navMap").textContent = t.navMap;
   document.getElementById("navBuses").textContent = t.navBuses;
   document.getElementById("navRules").textContent = t.navRules;
   document.getElementById("navContact").textContent = t.navContact;
@@ -492,6 +704,10 @@ function toggleLanguage() {
   document.getElementById("heroSub").textContent = t.heroSub;
   document.getElementById("searchInput").placeholder = t.searchPlaceholder;
   document.getElementById("searchBtn").textContent = t.searchBtn;
+  document.getElementById("mapTitle").textContent = t.mapTitle;
+  document.getElementById("mapSub").textContent = t.mapSub;
+  document.getElementById("myLocBtn").textContent = t.myLocBtn;
+  document.getElementById("gmapExternal").textContent = t.gmapExt;
   document.getElementById("secTitle").textContent = t.secTitle;
   document.getElementById("secSub").textContent = t.secSub;
   document.getElementById("empty").textContent = t.empty;
@@ -502,10 +718,17 @@ function toggleLanguage() {
   document.getElementById("footerCollege").textContent = t.footerCollege;
   document.getElementById("footerNote").textContent = t.footerNote;
 
+  populateSelect();
+  selectBusOnMap(selectedBusNo, false);
   searchBuses();
 }
 
+// Initial setup
+document.getElementById("rulesList").innerHTML = uiText.en.rulesHtml;
+document.getElementById("noticeBox").innerHTML = uiText.en.noticeHtml;
 document.getElementById("searchInput").addEventListener("input", searchBuses);
+populateSelect();
+selectBusOnMap(1, false);
 render(buses);
 </script>
 </body>
