@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Titu-Ride | Titumir College Bus Service</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #172536;
+  line-height: 1.6;
+}
+
+header {
+  background: #102b46;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #55c2ff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #102b46, #1769aa);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  color: #e1efff;
+}
+
+.search {
+  max-width: 550px;
+  margin: auto;
+  display: flex;
+  background: white;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.search button {
+  border: none;
+  background: #1769aa;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 18px;
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  font-size: 27px;
+}
+
+.section-title p {
+  color: #64748b;
+}
+
+.bus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.bus-card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px #102b4609;
+}
+
+.bus-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.bus-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.bus-number {
+  color: #1769aa;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bus-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.details-btn {
+  width: 100%;
+  margin-top: 13px;
+  padding: 11px;
+  border: none;
+  background: #eaf4fc;
+  color: #1769aa;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.details-btn:hover {
+  background: #d5eafb;
+}
+
+.info {
+  background: #fff8e8;
+  border: 1px solid #f2dfb6;
+  padding: 17px;
+  margin-top: 28px;
+  border-radius: 10px;
+  color: #73531a;
+  font-size: 14px;
+}
+
+.no-result {
+  display: none;
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+footer {
+  background: #102b46;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 14px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.modal-content h2 {
+  margin-bottom: 12px;
+}
+
+.modal-content p {
+  margin: 10px 0;
+  color: #475569;
+}
+
+.close {
+  float: right;
+  border: none;
+  background: #eee;
+  padding: 7px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+@media(max-width: 800px) {
+  .bus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  .bus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav a {
+    margin: 0 10px 0 0;
+  }
+
+  .hero {
+    padding: 45px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🚌 Titu<span>-Ride</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#buses">Bus Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Your Campus. Your Route. Your Ride.</h1>
+
+  <p>
+    Smart Bus Information Platform of
+    Government Titumir College, Dhaka.
+  </p>
+
+  <div class="search">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search bus name or number..."
+      oninput="searchBuses()"
+    >
+    <button onclick="searchBuses()">Search</button>
+  </div>
+</section>
+
+<main class="container" id="buses">
+
+  <div class="section-title">
+    <h2>Our Bus Services</h2>
+    <p>Explore the available college bus services.</p>
+  </div>
+
+  <div class="bus-grid" id="busGrid"></div>
+
+  <div class="no-result" id="noResult">
+    No buses found. Please try another search.
+  </div>
+
+  <div class="info">
+    <strong>Important Notice:</strong>
+    The listed bus names are based on the college notice
+    provided. College departure time is listed as 3:10 PM.
+    Please confirm current routes and pickup schedules
+    with the college transport office.
+  </div>
+
+</main>
+
+<footer id="contact">
+  <h2>Titu-Ride</h2>
+  <p>Your Campus. Your Route. Your Ride.</p>
+  <p>Government Titumir College, Dhaka</p>
+  <p>Independent student information website.</p>
+  <p>© 2026 Titu-Ride. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="busModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">Close ✕</button>
+    <h2 id="modalTitle">Bus Details</h2>
+    <p><strong>College:</strong> Government Titumir College</p>
+    <p><strong>Departure:</strong> 3:10 PM</p>
+    <p><strong>Route:</strong> Please confirm with the college transport office.</p>
+    <p><strong>Pickup Schedule:</strong> To be verified.</p>
+  </div>
+</div>
+
+<script>
+
+const buses = [
+  {number: 1, name: "College Bus"},
+  {number: 2, name: "Samparka"},
+  {number: 3, name: "Sonar Tori"},
+  {number: 4, name: "Agnibina"},
+  {number: 5, name: "BRTC"},
+  {number: 6, name: "Cholontika"},
+  {number: 7, name: "Birshreshtha Matiur Rahman"},
+  {number: 8, name: "Anindya"},
+  {number: 9, name: "Souhardya"}
+];
+
+const busGrid = document.getElementById("busGrid");
+
+function displayBuses(list) {
+
+  busGrid.innerHTML = "";
+
+  list.forEach(bus => {
+
+    const card = document.createElement("div");
+    card.className = "bus-card";
+
+    card.innerHTML = `
+      <div class="bus-icon">🚌</div>
+      <div class="bus-number">
+        BUS ${String(bus.number).padStart(2, "0")}
+      </div>
+      <h3></h3>
+      <p>College Departure: <strong>3:10 PM</strong></p>
+      <p>Route details will be updated after verification.</p>
+      <button class="details-btn">View Details</button>
+    `;
+
+    card.querySelector("h3").textContent = bus.name;
+
+    card.querySelector("button").addEventListener("click", () => {
+      openModal(bus.name);
+    });
+
+    busGrid.appendChild(card);
+  });
+
+  document.getElementById("noResult").style.display =
+    list.length === 0 ? "block" : "none";
+}
+
+function searchBuses() {
+
+  const query = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
+
+  const filtered = buses.filter(bus =>
+    bus.name.toLowerCase().includes(query) ||
+    String(bus.number).includes(query)
+  );
+
+  displayBuses(filtered);
+}
+
+function openModal(name) {
+  document.getElementById("modalTitle").textContent = name;
+  document.getElementById("busModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("busModal").style.display = "none";
+}
+
+document.getElementById("busModal").addEventListener("click", event => {
+  if (event.target.id === "busModal") {
+    closeModal();
+  }
+});
+
+displayBuses(buses);
+
+</script>
+
+</body>
+</html>
