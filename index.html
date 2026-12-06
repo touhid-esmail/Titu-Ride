@@ -1,14 +1,1030 @@
-Titu-Ride/
-│
-├── index.html
-│
-└── images/
-    ├── bus-01.jpg
-    ├── bus-02.jpg
-    ├── bus-03.jpg
-    ├── bus-04.jpg
-    ├── bus-05.jpg
-    ├── bus-06.jpg
-    ├── bus-07.jpg
-    ├── bus-08.jpg
-    └── bus-09.jpg
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Titu-Ride | Titumir College Bus Service</title>
+
+<style>
+:root {
+  --navy:#102b46;
+  --blue:#1769aa;
+  --pale:#eaf4fc;
+  --bg:#f4f7fb;
+  --ink:#172536;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --green:#15803d;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:14px 5%;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 12px #0002;
+}
+
+.nav {
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  font-size:23px;
+  font-weight:800;
+}
+
+.brand span {color:#55c2ff}
+
+.tagline {
+  font-size:12px;
+  color:#d6e7f6;
+}
+
+.menu-wrap {position:relative}
+
+.menu-btn {
+  background:#ffffff20;
+  color:white;
+  border:1px solid #ffffff50;
+  padding:8px 14px;
+  border-radius:10px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.dropdown {
+  display:none;
+  position:absolute;
+  right:0;
+  top:48px;
+  width:190px;
+  background:white;
+  color:var(--ink);
+  border-radius:12px;
+  box-shadow:0 8px 25px #0003;
+  overflow:hidden;
+}
+
+.dropdown.show {display:block}
+
+.dropdown button {
+  display:block;
+  width:100%;
+  padding:13px;
+  text-align:left;
+  border:0;
+  background:white;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.dropdown button:hover {background:var(--pale)}
+
+.hero {
+  background:linear-gradient(125deg,#102b46,#1769aa);
+  color:white;
+  text-align:center;
+  padding:48px 18px;
+}
+
+.hero h1 {
+  font-size:clamp(28px,5vw,42px);
+  margin:0 0 10px;
+}
+
+.hero p {
+  color:#e1efff;
+  max-width:650px;
+  margin:0 auto 22px;
+}
+
+.search {
+  display:flex;
+  max-width:600px;
+  margin:auto;
+  background:white;
+  padding:6px;
+  border-radius:12px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  padding:12px;
+  border:0;
+  outline:0;
+  font-size:15px;
+}
+
+.search button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:0 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:30px 18px 50px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.section-heading h2 {
+  margin:0;
+  font-size:25px;
+}
+
+.count {
+  background:var(--pale);
+  color:var(--blue);
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 15px #102b4608;
+  transition:.2s;
+}
+
+.card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px #102b4615;
+}
+
+.bus-photo {
+  height:180px;
+  width:100%;
+  object-fit:cover;
+  background:#dce8f2;
+  display:block;
+}
+
+.card-content {padding:17px}
+
+.bus-number {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.card h3 {
+  margin:5px 0;
+  font-size:20px;
+}
+
+.registration {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+.route-preview {
+  background:#f8fafc;
+  border:1px solid #eef2f6;
+  border-radius:9px;
+  padding:10px;
+  font-size:13px;
+  margin:12px 0;
+}
+
+.info-line {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  margin:7px 0;
+}
+
+.info-line span {color:var(--muted)}
+.info-line b {text-align:right}
+
+.card-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:15px;
+}
+
+.btn {
+  border:0;
+  padding:10px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.btn-primary {
+  background:var(--blue);
+  color:white;
+}
+
+.btn-secondary {
+  background:var(--pale);
+  color:var(--navy);
+}
+
+.btn:hover {opacity:.85}
+
+.empty {
+  display:none;
+  background:white;
+  padding:30px;
+  text-align:center;
+  border-radius:12px;
+  color:var(--muted);
+}
+
+/* Individual bus page */
+
+#busPage {display:none}
+
+.back-btn {
+  background:var(--pale);
+  color:var(--navy);
+  padding:9px 15px;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+
+.detail-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #102b4610;
+}
+
+.detail-photo {
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  background:#dce8f2;
+  display:block;
+}
+
+.detail-content {padding:25px}
+
+.detail-content h1 {
+  color:var(--navy);
+  margin:5px 0;
+  font-size:30px;
+}
+
+.status {
+  display:inline-block;
+  background:#dcfce7;
+  color:var(--green);
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.detail-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:22px;
+}
+
+.detail-box {
+  background:#f8fafc;
+  border:1px solid var(--line);
+  padding:15px;
+  border-radius:12px;
+}
+
+.detail-box small {
+  color:var(--muted);
+  display:block;
+  margin-bottom:5px;
+}
+
+.detail-box b {font-size:15px}
+
+.route-box {
+  background:var(--pale);
+  padding:18px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+.route-box h3 {
+  margin:0 0 10px;
+  color:var(--navy);
+}
+
+.stop-list {
+  padding-left:20px;
+  margin:0;
+}
+
+.stop-list li {
+  padding:5px 0;
+}
+
+.contact-box {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin-top:18px;
+}
+
+.contact-box h3 {margin-top:0}
+
+.map-button {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+.notice {
+  margin-top:25px;
+  padding:17px;
+  background:#fff8e8;
+  border:1px solid #f2dfb6;
+  color:#73531a;
+  border-radius:12px;
+  font-size:13px;
+}
+
+footer {
+  background:#0b2035;
+  color:#d6e3ef;
+  text-align:center;
+  padding:30px 15px;
+  font-size:13px;
+}
+
+@media(max-width:850px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:560px) {
+  .grid {grid-template-columns:1fr}
+  .hero {padding:35px 15px}
+  .detail-grid {grid-template-columns:1fr}
+  .detail-photo {height:230px}
+  .detail-content {padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div>
+      <div class="brand">🚌 Titu<span>-Ride</span></div>
+      <div class="tagline">Government Titumir College · Campus Bus Service</div>
+    </div>
+
+    <div class="menu-wrap">
+      <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+
+      <div class="dropdown" id="dropdown">
+        <button onclick="goHome()">🏠 Home</button>
+        <button onclick="goHome()">🚌 All Bus Routes</button>
+        <button onclick="showAbout()">ℹ️ About Titu-Ride</button>
+        <button onclick="showContact()">📞 Contact</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+
+<section id="homePage">
+
+  <section class="hero">
+    <h1>Your Campus. Your Route. Your Ride.</h1>
+    <p>
+      Find your college bus, explore complete routes,
+      check departure times and contact information.
+    </p>
+
+    <div class="search">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search bus name, route, stop or number..."
+        oninput="searchBuses()"
+      >
+      <button onclick="searchBuses()">Search</button>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <div class="section-heading">
+      <div>
+        <h2>College Bus Services</h2>
+        <p style="color:#64748b;font-size:14px">
+          Updated according to college transport notice
+          dated 30 June 2026
+        </p>
+      </div>
+      <div class="count" id="count">9 Buses</div>
+    </div>
+
+    <div class="grid" id="busGrid"></div>
+
+    <div class="empty" id="empty">
+      No buses found. Try another search.
+    </div>
+
+    <div class="notice">
+      <b>Important Notice:</b>
+      The updated bus schedule is effective from
+      5 July 2026. Please confirm exact stoppage times
+      with the respective driver or helper.
+    </div>
+
+  </main>
+</section>
+
+<!-- INDIVIDUAL BUS PAGE -->
+
+<section id="busPage">
+  <main class="container">
+
+    <button class="back-btn" onclick="goHome()">
+      ← Back to Home
+    </button>
+
+    <div id="busDetails"></div>
+
+  </main>
+</section>
+
+<footer id="footer">
+  <b>Titu-Ride</b><br>
+  Your Campus. Your Route. Your Ride.<br>
+  Government Titumir College, Dhaka
+  <br><br>
+  <small>
+    Independent student information project.
+    Not an official college website.
+  </small>
+</footer>
+
+<script>
+
+/* BUS INFORMATION */
+
+const buses = [
+
+{
+no:1,
+name:"College Bus",
+reg:"Dhaka Metro-Sa-11-0297",
+start:"Tongi College Gate",
+time:"7:10 AM",
+depart:"3:10 PM",
+route:[
+"Gazipura",
+"Station Road",
+"Abdullahpur",
+"Airport",
+"Khilkhet",
+"Government Titumir College"
+],
+driver:"Md. Mizanur Rahman",
+helper:"Sohag",
+phone:"",
+image:"images/bus-1.jpg"
+},
+
+{
+no:2,
+name:"Samparka",
+reg:"Dhaka Metro-Sa-11-0237",
+start:"Signboard",
+time:"6:45 AM",
+depart:"3:10 PM",
+route:[
+"Shonir Akhra",
+"Jatrabari",
+"Sayedabad",
+"Basabo",
+"Khilgaon",
+"Rampura",
+"Link Road",
+"Government Titumir College"
+],
+driver:"Md. Sumon Hawlader",
+helper:"Abdullah",
+phone:"",
+image:"images/bus-2.jpg"
+},
+
+{
+no:3,
+name:"Sonar Tori",
+reg:"Dhaka Metro-Sa-14-0111",
+start:"Bangla College",
+time:"7:10 AM",
+depart:"3:10 PM",
+route:[
+"Mirpur-1",
+"Mirpur-2",
+"Mirpur-10",
+"Kazipara",
+"Shewrapara",
+"Agargaon",
+"Government Titumir College"
+],
+driver:"Md. Abul Khayer Molla",
+helper:"Please verify",
+phone:"",
+image:"images/bus-3.jpg"
+},
+
+{
+no:4,
+name:"Agnibina",
+reg:"Dhaka Metro-Ba-11-4144",
+start:"Azimpur",
+time:"7:15 AM",
+depart:"3:10 PM",
+route:[
+"New Market",
+"Kalabagan",
+"Panthapath",
+"Farmgate",
+"Government Titumir College"
+],
+driver:"Md. Sahabuddin",
+helper:"Please verify",
+phone:"",
+image:"images/bus-4.jpg"
+},
+
+{
+no:5,
+name:"BRTC",
+reg:"Dhaka Metro-Ba-15-5468",
+start:"Savar Radio Colony Station",
+time:"7:00 AM",
+depart:"3:10 PM",
+route:[
+"Hemayetpur",
+"Gabtoli",
+"Nabinagar",
+"Technical",
+"Kallyanpur",
+"Shyamoli",
+"60 Feet Road",
+"Government Titumir College"
+],
+driver:"Md. Nasir Uddin",
+helper:"Please verify",
+phone:"",
+image:"images/bus-5.jpg"
+},
+
+{
+no:6,
+name:"Cholontika",
+reg:"Dhaka Metro-Sa-11-0638",
+start:"Gulistan",
+time:"7:30 AM",
+depart:"3:10 PM",
+route:[
+"Paltan",
+"Shahjahanpur",
+"Khilgaon",
+"Abul Hotel",
+"Rampura",
+"Government Titumir College"
+],
+driver:"Md. Shakhawat Hossain Shamim",
+helper:"Please verify",
+phone:"",
+image:"images/bus-6.jpg"
+},
+
+{
+no:7,
+name:"Birshreshtha Matiur Rahman",
+reg:"Dhaka Metro-Sa-11-0641",
+start:"Saheb Pratap More",
+time:"6:45 AM",
+depart:"3:10 PM",
+route:[
+"Panchdona",
+"Madhabdi",
+"Gausia",
+"Kanchan Bridge",
+"Jamuna Future Park",
+"Government Titumir College"
+],
+driver:"Kazi Habibur Rahman",
+helper:"Nizam",
+phone:"",
+image:"images/bus-7.jpg"
+},
+
+{
+no:8,
+name:"Anindya",
+reg:"Dhaka Metro-Sa-11-0639",
+start:"Mirpur 11.5",
+time:"7:20 AM",
+depart:"3:10 PM",
+route:[
+"Mirpur-12",
+"Sangbadik Road",
+"ECB Chattar",
+"Banani",
+"Chatrinibas",
+"Government Titumir College"
+],
+driver:"Md. Rafiqul Islam",
+helper:"Ikramul Haque",
+phone:"",
+image:"images/bus-8.jpg"
+},
+
+{
+no:9,
+name:"Souhardya",
+reg:"Dhaka Metro-Sa-11-0640",
+start:"Abdullahpur",
+time:"7:10 AM",
+depart:"3:10 PM",
+route:[
+"Azampur",
+"Airport",
+"Bishwa Road",
+"Natun Bazar",
+"Badda",
+"Government Titumir College"
+],
+driver:"Md. Mohiuddin Hawlader",
+helper:"Please verify",
+phone:"",
+image:"images/bus-9.jpg"
+}
+
+];
+
+
+/* MENU */
+
+function toggleMenu() {
+  document.getElementById("dropdown")
+    .classList.toggle("show");
+}
+
+document.addEventListener("click", function(e) {
+  if (!e.target.closest(".menu-wrap")) {
+    document.getElementById("dropdown")
+      .classList.remove("show");
+  }
+});
+
+
+/* HOME PAGE BUS CARDS */
+
+function renderBuses(list) {
+
+  const grid = document.getElementById("busGrid");
+  grid.innerHTML = "";
+
+  list.forEach(bus => {
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img
+        class="bus-photo"
+        src="${bus.image}"
+        alt="${bus.name}"
+        onerror="this.src='https://placehold.co/800x450/eaf4fc/102b46?text=Titu-Ride+Bus+${bus.no}'"
+      >
+
+      <div class="card-content">
+
+        <div class="bus-number">
+          BUS ${String(bus.no).padStart(2,"0")}
+        </div>
+
+        <h3>${bus.name}</h3>
+
+        <div class="registration">${bus.reg}</div>
+
+        <div class="route-preview">
+          ${bus.route.slice(0,4).join(" → ")}
+          ${bus.route.length > 4 ? " → ..." : ""}
+        </div>
+
+        <div class="info-line">
+          <span>Morning Start</span>
+          <b>${bus.time}</b>
+        </div>
+
+        <div class="info-line">
+          <span>Starting Point</span>
+          <b>${bus.start}</b>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-primary"
+            onclick="openBus(${bus.no})">
+            View Details
+          </button>
+
+          <button class="btn btn-secondary"
+            onclick="openBus(${bus.no})">
+            🗺️ View Route
+          </button>
+        </div>
+
+      </div>
+    `;
+
+    grid.appendChild(card);
+
+  });
+
+  document.getElementById("count").textContent =
+    list.length + " Buses";
+
+  document.getElementById("empty").style.display =
+    list.length ? "none" : "block";
+}
+
+
+/* SEARCH */
+
+function searchBuses() {
+
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const filtered = buses.filter(bus => {
+
+    const searchable = [
+      bus.name,
+      bus.reg,
+      bus.start,
+      bus.no,
+      bus.driver,
+      bus.helper,
+      ...bus.route
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(query);
+
+  });
+
+  renderBuses(filtered);
+}
+
+
+/* INDIVIDUAL BUS PAGE */
+
+function openBus(no) {
+
+  location.hash = "bus/" + no;
+
+}
+
+function showBusPage(no) {
+
+  const bus = buses.find(b => b.no === no);
+
+  if (!bus) {
+    goHome();
+    return;
+  }
+
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("busPage").style.display = "block";
+
+  const routeList = bus.route.map(stop =>
+    `<li>${stop}</li>`
+  ).join("");
+
+  const phoneHTML = bus.phone
+    ? `<a href="tel:${bus.phone}">${bus.phone}</a>`
+    : "Contact number to be verified from the latest notice";
+
+  document.getElementById("busDetails").innerHTML = `
+
+    <div class="detail-card">
+
+      <img
+        class="detail-photo"
+        src="${bus.image}"
+        alt="${bus.name}"
+        onerror="this.src='https://placehold.co/1200x600/eaf4fc/102b46?text=${encodeURIComponent(bus.name)}'"
+      >
+
+      <div class="detail-content">
+
+        <span class="status">College Bus Service</span>
+
+        <h1>${bus.name}</h1>
+
+        <p style="color:#64748b">
+          Bus Number ${String(bus.no).padStart(2,"0")}
+        </p>
+
+        <div class="detail-grid">
+
+          <div class="detail-box">
+            <small>Registration Number</small>
+            <b>${bus.reg}</b>
+          </div>
+
+          <div class="detail-box">
+            <small>Morning Starting Point</small>
+            <b>${bus.start}</b>
+          </div>
+
+          <div class="detail-box">
+            <small>Morning Departure</small>
+            <b>${bus.time}</b>
+          </div>
+
+          <div class="detail-box">
+            <small>Afternoon Departure</small>
+            <b>${bus.depart}</b>
+          </div>
+
+        </div>
+
+        <div class="route-box">
+
+          <h3>🗺️ Complete Bus Route</h3>
+
+          <ol class="stop-list">
+            ${routeList}
+          </ol>
+
+          <a class="map-button"
+             href="https://www.google.com/maps/dir/${encodeURIComponent(bus.route.join("/") )}"
+             target="_blank" rel="noopener">
+             Open Route in Google Maps ↗
+          </a>
+
+        </div>
+
+        <div class="contact-box">
+
+          <h3>📞 Driver & Helper Information</h3>
+
+          <div class="info-line">
+            <span>Driver Name</span>
+            <b>${bus.driver}</b>
+          </div>
+
+          <div class="info-line">
+            <span>Helper Name</span>
+            <b>${bus.helper}</b>
+          </div>
+
+          <div class="info-line">
+            <span>Contact Number</span>
+            <b>${phoneHTML}</b>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          <b>Notice:</b>
+          Schedule effective from 5 July 2026.
+          Please confirm exact stoppage times with the
+          respective driver or helper.
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  window.scrollTo(0,0);
+
+}
+
+
+/* NAVIGATION */
+
+function goHome() {
+
+  location.hash = "home";
+
+}
+
+function handleNavigation() {
+
+  const hash = location.hash;
+
+  if (hash.startsWith("#bus/")) {
+
+    const no = Number(hash.split("/")[1]);
+    showBusPage(no);
+
+  } else {
+
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("busPage").style.display = "none";
+
+    renderBuses(buses);
+
+  }
+
+  document.getElementById("dropdown")
+    .classList.remove("show");
+
+}
+
+window.addEventListener("hashchange", handleNavigation);
+
+
+/* ABOUT & CONTACT */
+
+function showAbout() {
+
+  alert(
+    "Titu-Ride is an independent student information project " +
+    "designed to help Government Titumir College students " +
+    "find bus routes and transport information."
+  );
+
+}
+
+function showContact() {
+
+  alert(
+    "Titu-Ride | Government Titumir College, Dhaka\n" +
+    "Contact information will be added here."
+  );
+
+}
+
+
+/* INITIALIZE */
+
+renderBuses(buses);
+handleNavigation();
+
+</script>
+
+</body>
+</html>
