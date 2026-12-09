@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,55 +6,198 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Samparka | Titu Ride</title>
   <link rel="stylesheet" href="../style.css">
+
   <style>
-    .bus-details{max-width:950px;margin:35px auto;padding:20px}
-    .bus-banner{background:linear-gradient(135deg,#071A35,#1D5A91);color:white;padding:35px 20px;border-radius:15px;text-align:center}
-    .bus-banner h1{color:#E7B85B;margin-bottom:10px}
-    .bus-photo{width:100%;height:300px;object-fit:cover;border-radius:12px;margin:20px 0;background:#DCE5EF}
-    .info-card{background:white;padding:20px;margin:18px 0;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-    .info-card h2{color:#123B68;margin-bottom:12px}
-    .back-button{display:inline-block;background:#071A35;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;margin-top:15px}
-    @media(max-width:600px){.bus-photo{height:210px}}
+    body {
+      background: #F3F6FA;
+      color: #172B45;
+      font-family: Arial, sans-serif;
+    }
+
+    .bus-details {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .bus-banner {
+      background: linear-gradient(135deg,#071A35,#1D5A91);
+      color: white;
+      padding: 45px 20px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(7,26,53,.15);
+    }
+
+    .bus-banner h1 {
+      color: #E7B85B;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .bus-banner p {
+      color: #EAF1F9;
+      margin: 6px 0;
+    }
+
+    .bus-photo {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 25px 0;
+      background: #DCE5EF;
+      display: block;
+    }
+
+    .info-card {
+      background: white;
+      padding: 25px;
+      margin: 22px 0;
+      border-radius: 15px;
+      border: 1px solid #E4EAF1;
+      box-shadow: 0 5px 20px rgba(7,26,53,.06);
+    }
+
+    .info-card h2 {
+      color: #123B68;
+      font-size: 21px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #E7B85B;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid #EDF0F4;
+      font-size: 15px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-row strong {
+      color: #123B68;
+    }
+
+    .info-row span {
+      color: #52647A;
+      text-align: right;
+    }
+
+    .schedule-highlight {
+      color: #123B68;
+      font-weight: bold;
+    }
+
+    .back-button {
+      display: inline-block;
+      background: #071A35;
+      color: white;
+      padding: 13px 23px;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: bold;
+      margin: 10px 0 25px;
+    }
+
+    .back-button:hover {
+      background: #E7B85B;
+      color: #071A35;
+    }
+
+    @media(max-width:600px) {
+      .bus-details { padding: 14px; }
+      .bus-banner { padding: 35px 15px; }
+      .bus-banner h1 { font-size: 25px; }
+      .bus-photo { height: 220px; }
+      .info-card { padding: 19px; }
+      .info-row { font-size: 13px; }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <h1>Titu Ride</h1>
-    <a href="../index.html" style="color:white;text-decoration:none">Home</a>
+    <a href="../index.html" style="color:white;text-decoration:none;">Home</a>
   </header>
 
   <main class="bus-details">
+
     <section class="bus-banner">
       <h1>Samparka (সম্পর্ক)</h1>
       <p>Signboard Route</p>
       <p>Government Titumir College Transport Service</p>
     </section>
 
-    <img class="bus-photo" src="../assets/images/bus-2.jpg" alt="Samparka Bus">
+    <img
+      class="bus-photo"
+      src="../assets/images/bus-2.jpg"
+      alt="Samparka Bus"
+    >
 
     <section class="info-card">
-      <h2>Bus Information</h2>
-      <p><strong>Bus Name:</strong> Samparka (সম্পর্ক)</p>
-      <p><strong>Route:</strong> Signboard</p>
-      <p><strong>Service:</strong> Government Titumir College</p>
+      <h2>🚌 Bus Information</h2>
+
+      <div class="info-row">
+        <strong>Bus Name</strong>
+        <span>Samparka (সম্পর্ক)</span>
+      </div>
+
+      <div class="info-row">
+        <strong>Route</strong>
+        <span>Signboard</span>
+      </div>
+
+      <div class="info-row">
+        <strong>Transport Service</strong>
+        <span>Government Titumir College</span>
+      </div>
     </section>
 
     <section class="info-card">
-      <h2>Schedule</h2>
-      <p><strong>College Departure:</strong> 3:10 PM</p>
-      <p>Student pickup time: Refer to the official college transport notice.</p>
+      <h2>🕒 Bus Schedule</h2>
+
+      <div class="info-row">
+        <strong>College Departure</strong>
+        <span class="schedule-highlight">3:10 PM</span>
+      </div>
+
+      <div class="info-row">
+        <strong>Student Pickup Time</strong>
+        <span>To be updated</span>
+      </div>
     </section>
 
     <section class="info-card">
-      <h2>Driver Information</h2>
-      <p>Driver name and contact number: Please refer to the official college notice.</p>
+      <h2>👨‍✈️ Driver Information</h2>
+
+      <div class="info-row">
+        <strong>Driver Name</strong>
+        <span>To be updated</span>
+      </div>
+
+      <div class="info-row">
+        <strong>Contact Number</strong>
+        <span>To be updated</span>
+      </div>
     </section>
 
-    <a href="../index.html" class="back-button">← Back to Home</a>
+    <a href="../index.html" class="back-button">
+      ← Back to Home
+    </a>
+
   </main>
 
   <footer>
     <p>© 2026 Titu Ride | Government Titumir College</p>
   </footer>
+
 </body>
 </html>
